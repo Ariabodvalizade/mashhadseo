@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+/* Local IranYekan Fonts */
+@font-face {
+  font-family: 'IranYekan';
+  src: url('/iranyekanwebregularfanum.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IranYekan';
+  src: url('/iranyekanwebboldfanum.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    /* Background & Foreground */
+    --background: 0 0% 100%;
+    --foreground: 220 15% 20%;
+
+    /* Card */
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 20%;
+
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 20%;
+
+    /* Primary - Ocean Blue */
+    --primary: 200 100% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Light Blue */
+    --secondary: 200 60% 96%;
+    --secondary-foreground: 200 80% 30%;
+
+    /* Muted */
+    --muted: 200 30% 96%;
+    --muted-foreground: 200 15% 45%;
+
+    /* Accent */
+    --accent: 190 90% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Border & Input */
+    --border: 200 30% 90%;
+    --input: 200 30% 90%;
+    --ring: 200 100% 50%;
+
+    /* Border Radius */
+    --radius: 0.75rem;
+
+    /* Custom Colors */
+    --gold: 45 90% 55%;
+    --navy: 200 80% 25%;
+    --turquoise: 180 70% 45%;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'IranYekan', sans-serif;
+    direction: rtl;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    line-height: 1.7;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: hsl(190 90% 42% / 0.18);
+    color: hsl(222 35% 13%);
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-blue-600 via-cyan-500 to-blue-700 bg-clip-text text-transparent;
+  }
+
+  .bg-wave-gradient {
+    @apply bg-gradient-to-br from-blue-600 via-blue-500 to-cyan-500;
+  }
+
+  .bg-soft-gradient {
+    @apply bg-gradient-to-b from-blue-50/60 to-white;
+  }
+
+  .bg-icon-gradient {
+    @apply bg-gradient-to-br from-blue-50 to-cyan-50;
+  }
+
+  .bg-section-gradient {
+    @apply bg-gradient-to-br from-blue-600 via-blue-500 to-cyan-500;
+  }
+
+  .container {
+    @apply max-w-7xl;
+  }
+
+  .section-kicker {
+    @apply text-sm font-bold text-blue-600 mb-3 block tracking-wide;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold text-slate-800 leading-tight;
+  }
+
+  .section-lead {
+    @apply text-base md:text-lg text-slate-600 leading-8;
+  }
+
+  .surface-card {
+    @apply bg-white border border-blue-100 rounded-2xl shadow-sm shadow-blue-100/40;
+  }
+
+  .dark-band {
+    @apply bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950 text-white;
+  }
+}
